@@ -11,6 +11,7 @@
 :root{color-scheme:light dark;--teal:#1b796b;--teal2:#2d816a;--navy:#0e182e;--gold:#c09b69;--bg:light-dark(#f4f1ee,#0a1221);--card:light-dark(#ffffff,#121d33);--ink:light-dark(#0e182e,#eef1f4);--muted:light-dark(#5d6673,#a9b2bf);--line:light-dark(#e6e0d8,#22314c);--soft:light-dark(#eef5f3,#10283a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip}
 button,select{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -70,6 +71,7 @@ select:focus-visible,button:focus-visible,.drop:focus-within,a:focus-visible{out
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--gold);color:var(--navy)}
 .btn svg{width:20px;height:20px;flex:none}
 .btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:var(--teal);color:#fff}
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;justify-self:start;padding:4px 0;min-height:44px}
 .link:disabled{opacity:.4;cursor:default}
 </style>
@@ -97,6 +99,7 @@ select:focus-visible,button:focus-visible,.drop:focus-within,a:focus-visible{out
       </label>
     </div>
     <button class="btn" id="dlAll" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="dlAllTxt">تنزيل الصور</span></button>
+    <button class="btn alt" id="shAll" disabled hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span id="shAllTxt">مشاركة الصور</span></button>
     <button class="link" id="clear" disabled>مسح الصور والبدء من جديد</button>
   </section>
 
@@ -107,9 +110,14 @@ select:focus-visible,button:focus-visible,.drop:focus-within,a:focus-visible{out
   .hero-pv canvas{width:100%;height:auto;display:block;border-radius:18px}
   .status{font-size:15px;color:var(--muted);min-height:24px;padding-inline:4px}
   .grid{display:grid;gap:14px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-  .item{overflow:hidden;display:grid}
+  .item{overflow:hidden;display:grid;position:relative}
+  .item .row{display:flex;gap:8px;padding:10px}
+  .item .row .btn{flex:1;margin:0}
+  .item .row .sh{flex:none;width:50px;padding:0;background:var(--soft);color:var(--teal2);border:1px solid var(--line)}
+  .item .x{position:absolute;top:8px;inset-inline-start:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(14,24,46,.75);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .item .x:focus-visible{outline:3px solid var(--gold)}
   .item img{width:100%;height:auto;display:block;background:#000}
-  .item .btn{margin:10px;min-height:46px;background:var(--teal);color:#fff}
+  .item .btn{min-height:46px;background:var(--teal);color:#fff}
   </style>
   <section class="stage" id="stage" aria-label="المعاينة والنتائج">
     <div class="card hero-pv"><canvas id="preview" width="1200" height="677" aria-label="معاينة القالب"></canvas></div>
@@ -249,8 +257,30 @@ function syncButtons(){
   const n = results.length;
   $("dlAll").disabled = !n;
   $("clear").disabled = !files.length;
-  $("dlAllTxt").textContent = n > 1 ? `تنزيل الصور (${n})` : "تنزيل الصورة";
-  if (!n) $("dlAllTxt").textContent = "تنزيل الصور";
+  $("dlAllTxt").textContent = n > 1 ? `تنزيل الصور (${n})` : n ? "تنزيل الصورة" : "تنزيل الصور";
+  $("shAll").disabled = !n;
+  $("shAll").hidden = !canShareFiles;
+  $("shAllTxt").textContent = n > 1 ? `مشاركة الصور (${n})` : n ? "مشاركة الصورة" : "مشاركة الصور";
+}
+
+const canShareFiles = !(() => { try { return window.top !== window.self; } catch(e) { return true; } })()
+  && !!navigator.canShare && (() => { try { return navigator.canShare({ files: [new File(["x"], "a.jpg", { type: "image/jpeg" })] }); } catch(e) { return false; } })();
+
+function removeOne(r, el){
+  const i = results.indexOf(r); if (i < 0) return;
+  results.splice(i, 1);
+  const fi = files.indexOf(r.file); if (fi >= 0) files.splice(fi, 1);
+  URL.revokeObjectURL(r.url); el.remove();
+  if (!files.length) { renderAll(); return; }
+  syncButtons();
+  status.textContent = results.length > 1 ? `جاهزة: ${results.length} صور.` : "الصورة جاهزة.";
+  if (i === 0) decode(files[0]).then(src => { firstSrc = src; drawPreview(); }).catch(() => {});
+}
+
+function shareList(list){
+  const fs = list.map(r => new File([r.blob], r.name, { type: "image/jpeg" }));
+  if (!navigator.canShare || !navigator.canShare({ files: fs })) { status.textContent = "المشاركة غير متاحة على هذا الجهاز."; return; }
+  navigator.share({ files: fs }).catch(e => { if (!e || e.name !== "AbortError") status.textContent = "تعذّرت المشاركة."; });
 }
 
 async function renderAll(){
@@ -272,12 +302,22 @@ async function renderAll(){
     if (my !== job) return;
     const name = `${baseName(files[i])} - ${branchName()}.jpg`;
     const url = URL.createObjectURL(blob);
-    const r = { blob, url, name }; results.push(r);
+    const r = { blob, url, name, file: files[i] }; results.push(r);
     const el = document.createElement("div"); el.className = "card item";
     const img = document.createElement("img"); img.src = url; img.alt = name;
-    const b = document.createElement("button"); b.className = "btn"; b.innerHTML = icon + "<span>تنزيل الصورة</span>";
+    const x = document.createElement("button"); x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", "إزالة الصورة");
+    x.addEventListener("click", () => removeOne(r, el));
+    const row = document.createElement("div"); row.className = "row";
+    const b = document.createElement("button"); b.className = "btn"; b.innerHTML = icon + "<span>تنزيل</span>";
     b.addEventListener("click", () => saveBlob(r.blob, r.name, r.url));
-    el.append(img, b); grid.append(el);
+    row.append(b);
+    if (canShareFiles) {
+      const sh = document.createElement("button"); sh.className = "btn sh"; sh.setAttribute("aria-label", "مشاركة الصورة");
+      sh.innerHTML = $("shAll").querySelector("svg").outerHTML;
+      sh.addEventListener("click", () => shareList([r]));
+      row.append(sh);
+    }
+    el.append(img, x, row); grid.append(el);
     syncButtons();
   }
   status.textContent = results.length > 1 ? `جاهزة: ${results.length} صور.` : "الصورة جاهزة.";
@@ -340,24 +380,23 @@ async function zipAll(dl){
   directDownload(z, name);
   status.textContent = `تم تنزيل ${results.length} صور في ملف واحد.`;
 }
-$("dlAll").addEventListener("click", () => {
+$("dlAll").addEventListener("click", async () => {
   if (!results.length) return;
   if (results.length === 1) return saveBlob(results[0].blob, results[0].name, results[0].url);
   if (!inFrame) {
-    // phones: one share sheet with every image, so "حفظ الصور" puts them all in the photos app at once
-    const fs = results.map(r => new File([r.blob], r.name, { type: "image/jpeg" }));
-    if (touch && navigator.canShare && navigator.canShare({ files: fs })) {
-      navigator.share({ files: fs }).then(() => { status.textContent = `تم حفظ ${results.length} صور.`; })
-        .catch(e => { if (!e || e.name !== "AbortError") zipAll(null); });
-      return;
+    for (let i = 0; i < results.length; i++) {
+      status.textContent = `جاري تنزيل الصورة ${i+1} من ${results.length}…`;
+      directDownload(results[i].blob, results[i].name);
+      await wait(500);
     }
-    return zipAll(null);
+    status.textContent = `تم تنزيل ${results.length} صور.`;
+    return;
   }
-  getDl().then(dl => {
-    if (!dl) { status.textContent = "التنزيل المباشر غير متاح هنا، نزّل الصور بالضغط المطوّل على كل صورة."; showViewer(results[0].url); return; }
-    zipAll(dl);
-  });
+  const dl = await getDl();
+  if (!dl) { status.textContent = "التنزيل المباشر غير متاح هنا، نزّل الصور بالضغط المطوّل على كل صورة."; showViewer(results[0].url); return; }
+  zipAll(dl);
 });
+$("shAll").addEventListener("click", () => { if (results.length) shareList(results); });
 
 $("clear").addEventListener("click", () => { files = []; $("files").value = ""; renderAll(); });
 
