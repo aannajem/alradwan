@@ -328,26 +328,35 @@ async function saveBlob(blob, name, url){
   if (url) showViewer(url);
 }
 
-$("dlAll").addEventListener("click", async () => {
-  if (!results.length) return;
-  if (results.length === 1) return saveBlob(results[0].blob, results[0].name, results[0].url);
-  const dl = await getDl();
-  if (!inFrame) {
-    for (let i = 0; i < results.length; i++) {
-      status.textContent = `جاري تنزيل الصورة ${i+1} من ${results.length}…`;
-      directDownload(results[i].blob, results[i].name);
-      await wait(450);
-    }
-    status.textContent = `تم تنزيل ${results.length} صور.`;
-    return;
-  }
+const touch = matchMedia("(pointer: coarse)").matches;
+async function zipAll(dl){
   if (!window.JSZip) { status.textContent = "تعذّر تجميع الصور، نزّلها واحدة واحدة."; return; }
-  status.textContent = "جاري تجميع الصور في ملف واحد…";
+  status.textContent = "جاري تجهيز ملف الصور…";
   const zip = new JSZip(), used = new Set();
   results.forEach((r, i) => { let n = r.name; if (used.has(n)) n = `${i+1} - ${n}`; used.add(n); zip.file(n, r.blob); });
-  if (!dl && inFrame) { status.textContent = "التنزيل المباشر غير متاح هنا، نزّل الصور بالضغط المطوّل على كل صورة."; showViewer(results[0].url); return; }
   const z = await zip.generateAsync({ type: "blob" });
-  await saveBlob(z, `صور ${branchName()}.zip`);
+  const name = `صور ${branchName()}.zip`;
+  if (dl) return saveBlob(z, name);
+  directDownload(z, name);
+  status.textContent = `تم تنزيل ${results.length} صور في ملف واحد.`;
+}
+$("dlAll").addEventListener("click", () => {
+  if (!results.length) return;
+  if (results.length === 1) return saveBlob(results[0].blob, results[0].name, results[0].url);
+  if (!inFrame) {
+    // phones: one share sheet with every image, so "حفظ الصور" puts them all in the photos app at once
+    const fs = results.map(r => new File([r.blob], r.name, { type: "image/jpeg" }));
+    if (touch && navigator.canShare && navigator.canShare({ files: fs })) {
+      navigator.share({ files: fs }).then(() => { status.textContent = `تم حفظ ${results.length} صور.`; })
+        .catch(e => { if (!e || e.name !== "AbortError") zipAll(null); });
+      return;
+    }
+    return zipAll(null);
+  }
+  getDl().then(dl => {
+    if (!dl) { status.textContent = "التنزيل المباشر غير متاح هنا، نزّل الصور بالضغط المطوّل على كل صورة."; showViewer(results[0].url); return; }
+    zipAll(dl);
+  });
 });
 
 $("clear").addEventListener("click", () => { files = []; $("files").value = ""; renderAll(); });
