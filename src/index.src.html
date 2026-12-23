@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إطار صور مجمع الرضوان</title>
+<meta name="claude:search" content="أداة بهوية مجمع الرضوان المركزي تضع صور المناسبات داخل قالب الصور الجديد. يختار المستخدم الحلقة فيظهر شعارها في القالب، ويرفع عدة صور مرة واحدة فتظهر مؤطرة بالشريط والتدرج الأخضر والزخرفة، ثم ينزّلها على جهازه. واجهة بشعار المجمع ورأس أخضر بنقشة عربية، والمعالجة داخل المتصفح دون رفع الصور لأي خادم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--teal:#1b796b;--teal2:#2d816a;--navy:#0e182e;--gold:#c09b69;--bg:light-dark(#f4f1ee,#0a1221);--card:light-dark(#ffffff,#121d33);--ink:light-dark(#0e182e,#eef1f4);--muted:light-dark(#5d6673,#a9b2bf);--line:light-dark(#e6e0d8,#22314c);--soft:light-dark(#eef5f3,#10283a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--teal) 0%,#15495a 55%,var(--navy) 100%);padding-bottom:110px}
+.top::after{content:"";position:absolute;inset:auto 0 0 0;height:150px;background-image:var(--pat);background-size:auto 150px;background-repeat:repeat-x;background-position:bottom center;opacity:.9;pointer-events:none}
+.top .orn{position:absolute;left:-30px;bottom:-70px;width:200px;opacity:.9;pointer-events:none}
+.nav{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.14)}
+.nav .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.nav .brand img{height:clamp(64px,9vw,88px);width:auto;display:block}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+.nav li a{display:block;color:#dfe9e6;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500}
+.nav li a[aria-current]{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 -2px 0 var(--gold)}
+.nav claude-header,.nav claude-share{margin-inline-start:8px;--claude-color:#fff;--claude-background:rgba(255,255,255,.12);--claude-radius:10px}
+.hero{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:34px 16px 0}
+.hero small{display:inline-block;color:var(--gold);font-weight:600;margin-bottom:6px}
+.hero h1{margin:0;font-size:clamp(30px,6vw,50px);line-height:1.08;font-weight:700}
+.hero p{margin:10px 0 0;max-width:58ch;color:#dbe7e4;font-size:17px}
+.hero p b{color:#fff;font-weight:600}
+</style>
+<div class="top" id="top">
+  <img class="orn" id="orn" alt="">
+  <nav class="nav" aria-label="القائمة الرئيسية">
+    <a class="brand" href="#frame"><img id="logo" alt="مجمع الرضوان المركزي – منذ ١٤٣٥هـ"></a>
+    <ul>
+      <li><a href="#frame" aria-current="page">إطار الصور</a></li>
+    </ul>
+    <claude-share></claude-share>
+  </nav>
+  <div class="hero">
+    <small>أدوات الهوية</small>
+    <h1>إطار صور المناسبات</h1>
+    <p>اختر الحلقة، ارفع صورك دفعة واحدة، ونزّلها جاهزة بقالب المجمع. <b>الصور تُعالَج على جهازك ولا تُرفع لأي مكان.</b></p>
+  </div>
+</div>
+
+<style>
+main{position:relative;z-index:2;max-width:1180px;margin:-80px auto 0;padding:0 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){main{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(14,24,46,.12)}
+.panel{padding:18px;display:grid;gap:16px}
+@media(min-width:920px){.panel{position:sticky;top:16px}}
+.step{display:grid;gap:8px}
+.step .h{display:flex;align-items:center;gap:10px;font-weight:600}
+.step .h i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:14px;flex:none}
+select{width:100%;min-height:50px;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,button:focus-visible,.drop:focus-within,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.drop{position:relative;display:grid;place-items:center;text-align:center;gap:2px;min-height:130px;border:2px dashed var(--teal2);border-radius:14px;padding:16px;cursor:pointer;background:var(--soft)}
+.drop strong{font-size:18px;color:var(--teal2)}
+.drop span{color:var(--muted);font-size:14px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop.over{border-style:solid}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--gold);color:var(--navy)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:disabled{opacity:.4;cursor:default}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;justify-self:start;padding:4px 0;min-height:44px}
+.link:disabled{opacity:.4;cursor:default}
+</style>
+<main id="frame">
+  <section class="card panel" aria-label="الإعدادات">
+    <div class="step">
+      <label class="h" for="branch"><i>١</i>اختر الحلقة</label>
+      <select id="branch"></select>
+    </div>
+    <div class="step">
+      <label class="h" for="aspect"><i>٢</i>مقاس الصورة</label>
+      <select id="aspect">
+        <option value="0">كما هي، بدون قص</option>
+        <option value="1.7733">أفقي مثل القالب</option>
+        <option value="1">مربع</option>
+        <option value="0.8">عمودي ٤:٥</option>
+      </select>
+    </div>
+    <div class="step">
+      <div class="h"><i>٣</i>ارفع الصور</div>
+      <label class="drop" id="drop">
+        <input id="files" type="file" accept="image/*" multiple aria-label="اختيار الصور">
+        <strong>اختر صوراً من الجوال</strong>
+        <span>يمكنك تحديد عدة صور مرة واحدة</span>
+      </label>
+    </div>
+    <button class="btn" id="dlAll" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="dlAllTxt">تنزيل الصور</span></button>
+    <button class="link" id="clear" disabled>مسح الصور والبدء من جديد</button>
+  </section>
+
+  <style>
+  .stage{display:grid;gap:14px}
+  .hero-pv{overflow:hidden;line-height:0;padding:0}
+  @media(max-width:919px){.stage.has .hero-pv{display:none}}
+  .hero-pv canvas{width:100%;height:auto;display:block;border-radius:18px}
+  .status{font-size:15px;color:var(--muted);min-height:24px;padding-inline:4px}
+  .grid{display:grid;gap:14px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+  .item{overflow:hidden;display:grid}
+  .item img{width:100%;height:auto;display:block;background:#000}
+  .item .btn{margin:10px;min-height:46px;background:var(--teal);color:#fff}
+  </style>
+  <section class="stage" id="stage" aria-label="المعاينة والنتائج">
+    <div class="card hero-pv"><canvas id="preview" width="1200" height="677" aria-label="معاينة القالب"></canvas></div>
+    <div class="status" id="status" role="status"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<style>
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(6,10,20,.94);display:flex;flex-direction:column}
+#viewer[hidden]{display:none}
+#viewer .vbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;color:#fff;flex-wrap:wrap}
+#viewer img{flex:1;min-height:0;width:100%;object-fit:contain;-webkit-touch-callout:default;user-select:auto}
+footer{border-top:3px solid var(--gold);background:var(--navy);color:#c9d3df;text-align:center;padding:22px 16px;font-size:14px}
+footer b{color:#fff;font-weight:600}
+</style>
+<footer><b>مجمع الرضوان المركزي</b> · منذ ١٤٣٥هـ</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const ASSETS = "__ASSETS__";
+
+const BRANCHES = [
+  ["general","مجمع الرضوان المركزي (الشعار العام)"],
+  ["radwan-mosque","حلقات جامع الرضوان"],
+  ["alsheikh","حلقات جامع والدي عبدالملك آل الشيخ"],
+  ["saif-alarifi","حلقات جامع سيف العريفي"],
+  ["alasim","حلقات جامع عبدالمحسن العاصم"],
+  ["muzna-alsanea","حلقات مسجد أم عبدالله مزنة الصانع"],
+  ["umm-abdullah","حلقات جامع أم عبدالله"],
+  ["alsubait","حلقات جامع طرفة السبيت"],
+  ["aljawhara","حلقات جامع الجوهرة بنت عبدالمحسن آل سعود"],
+  ["almusallam","حلقات جامع إبراهيم المسلّم"],
+  ["bin-radi","مقرأة الشيخ محمد بن راضي"],
+  ["farhat","مقرأة الشيخ فرحات العكيزي"],
+  ["almaimani","حلقة الشيخ فيصل الميمني"],
+  ["abdulkhaleq","حلقة الشيخ محمود عبدالخالق"],
+  ["branches-quality","إدارة الفروع والجودة"],
+  ["finance","قسم تنمية الموارد المالية"]
+];
+
+const $ = id => document.getElementById(id);
+const sel = $("branch"), asp = $("aspect"), grid = $("grid"), status = $("status");
+
+// identity graphics in the header
+$("logo").src = ASSETS.general;
+$("orn").src = ASSETS.ornament;
+$("top").style.setProperty("--pat", `url(${ASSETS.pattern})`);
+
+sel.innerHTML = BRANCHES.map(([v,t]) => `<option value="${v}">${t}</option>`).join("");
+try { const s = localStorage.getItem("radwan-frame-branch"); if (s && BRANCHES.some(b => b[0] === s)) sel.value = s; } catch(e){}
+
+const IMG = {};
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const ready = Promise.all(Object.entries(ASSETS).map(async ([k,v]) => { IMG[k] = await loadImg(v); }));
+
+const MAX = 2560;
+
+function drawFrame(ctx, W, H, id){
+  const s = Math.min(W/743, H/419);
+  ctx.globalAlpha = .93;
+  ctx.drawImage(IMG.bottomgrad, 0, H - 193.5*s, W, 213.4*s);
+  ctx.globalAlpha = .7;
+  const ow = 743.4*s, oh = 436.8*s, oy = H - 364.6*s;
+  let x0 = (W - ow)/2; while (x0 > 0) x0 -= ow;
+  for (let x = x0; x < W; x += ow) ctx.drawImage(IMG.overlay, x, oy, ow, oh);
+  ctx.globalAlpha = 1;
+  const bw = 457.5*s, bh = 7.4*s, bx = (W - bw)/2;
+  const g = ctx.createLinearGradient(bx, -bh, bx + bw, bh*2);
+  g.addColorStop(0, "#1b796b"); g.addColorStop(1, "#0e182e");
+  ctx.fillStyle = g; ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(bx, -bh, bw, bh*2, bh); else ctx.rect(bx, -bh, bw, bh*2);
+  ctx.fill();
+  const L = IMG[id], gen = id === "general";
+  const k = (gen ? .35 : .252) * s;
+  const lw = L.width*k, lh = L.height*k;
+  const right = W - (gen ? 37 : 35)*s, bottom = H - (gen ? 24.4 : 31.4)*s;
+  ctx.drawImage(L, right - lw, bottom - lh, lw, lh);
+  ctx.drawImage(IMG.ornament, 8.8*s, H - 53*s, 116.7*s, 110*s);
+}
+
+async function decode(file){
+  if (window.createImageBitmap) {
+    try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch(e){}
+  }
+  const url = URL.createObjectURL(file);
+  try { return await loadImg(url); } finally { URL.revokeObjectURL(url); }
+}
+
+function compose(src, id, ratio){
+  let sw = src.width, sh = src.height, sx = 0, sy = 0;
+  if (ratio > 0) {
+    if (sw/sh > ratio) { const nw = sh*ratio; sx = (sw - nw)/2; sw = nw; }
+    else { const nh = sw/ratio; sy = (sh - nh)/2; sh = nh; }
+  }
+  const f = Math.min(1, MAX/Math.max(sw, sh));
+  const W = Math.round(sw*f), H = Math.round(sh*f);
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(src, sx, sy, sw, sh, 0, 0, W, H);
+  drawFrame(ctx, W, H, id);
+  return c;
+}
+const toBlob = c => new Promise(r => c.toBlob(r, "image/jpeg", .92));
+
+const pv = $("preview"), pctx = pv.getContext("2d");
+function placeholder(){
+  const W = pv.width, H = pv.height;
+  const g = pctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#4a5668"); g.addColorStop(1, "#1f2838");
+  pctx.fillStyle = g; pctx.fillRect(0, 0, W, H);
+  pctx.fillStyle = "rgba(255,255,255,.6)";
+  pctx.font = `600 ${Math.round(W/22)}px "IBM Plex Sans Arabic", Tahoma, sans-serif`;
+  pctx.textAlign = "center"; pctx.direction = "rtl";
+  pctx.fillText("صورتك هنا", W/2, H*.42);
+}
+let firstSrc = null;
+async function drawPreview(){
+  await ready;
+  if (firstSrc) {
+    const c = compose(firstSrc, sel.value, +asp.value);
+    pv.width = c.width; pv.height = c.height; pctx.drawImage(c, 0, 0);
+  } else {
+    pv.width = 1200; pv.height = 677;
+    placeholder(); drawFrame(pctx, pv.width, pv.height, sel.value);
+  }
+}
+
+let files = [], results = [], job = 0;
+const branchName = () => BRANCHES.find(b => b[0] === sel.value)[1];
+const baseName = f => f.name.replace(/\.[^.]+$/, "").replace(/[^\p{L}\p{N} _-]/gu, "").trim() || "صورة";
+const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+
+function syncButtons(){
+  const n = results.length;
+  $("dlAll").disabled = !n;
+  $("clear").disabled = !files.length;
+  $("dlAllTxt").textContent = n > 1 ? `تنزيل الصور (${n})` : "تنزيل الصورة";
+  if (!n) $("dlAllTxt").textContent = "تنزيل الصور";
+}
+
+async function renderAll(){
+  const my = ++job;
+  results.forEach(r => URL.revokeObjectURL(r.url));
+  results = []; grid.innerHTML = ""; syncButtons();
+  $("stage").classList.toggle("has", files.length > 0);
+  if (!files.length) { status.textContent = ""; firstSrc = null; drawPreview(); return; }
+  await ready;
+  for (let i = 0; i < files.length; i++) {
+    if (my !== job) return;
+    status.textContent = `جاري تجهيز الصورة ${i+1} من ${files.length}…`;
+    let src;
+    try { src = await decode(files[i]); } catch(e) { continue; }
+    if (i === 0) { firstSrc = src; drawPreview(); }
+    const c = compose(src, sel.value, +asp.value);
+    if (i !== 0 && src.close) src.close();
+    const blob = await toBlob(c);
+    if (my !== job) return;
+    const name = `${baseName(files[i])} - ${branchName()}.jpg`;
+    const url = URL.createObjectURL(blob);
+    const r = { blob, url, name }; results.push(r);
+    const el = document.createElement("div"); el.className = "card item";
+    const img = document.createElement("img"); img.src = url; img.alt = name;
+    const b = document.createElement("button"); b.className = "btn"; b.innerHTML = icon + "<span>تنزيل الصورة</span>";
+    b.addEventListener("click", () => saveBlob(r.blob, r.name, r.url));
+    el.append(img, b); grid.append(el);
+    syncButtons();
+  }
+  status.textContent = results.length > 1 ? `جاهزة: ${results.length} صور.` : "الصورة جاهزة.";
+}
+
+let dlP = null;
+function getDl(){
+  if (!dlP) dlP = (window.claude && claude.use) ? claude.use("downloads").catch(() => null) : Promise.resolve(null);
+  return dlP;
+}
+getDl();
+const inFrame = (() => { try { return window.top !== window.self; } catch(e) { return true; } })();
+const MSG = {
+  declined: "تم إلغاء التنزيل.",
+  rate_limited: "انتظر لحظة ثم اضغط مرة أخرى.",
+  host_unavailable: "تطبيق Claude على هذا الجهاز لا يسمح بالتنزيل. افتح الرابط من المتصفح، أو اضغط مطوّلاً على الصورة واحفظها."
+};
+
+// viewer: full-size image the person can long-press to save
+const vw = document.createElement("div"); vw.id = "viewer"; vw.hidden = true;
+vw.innerHTML = '<div class="vbar"><span>اضغط مطوّلاً على الصورة ثم اختر «حفظ الصورة»</span><button class="btn" id="vclose">إغلاق</button></div><img id="vimg" alt="">';
+document.body.append(vw);
+$("vclose").addEventListener("click", () => { vw.hidden = true; });
+function showViewer(url){ $("vimg").src = url; vw.hidden = false; }
+
+function directDownload(blob, name){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function saveBlob(blob, name, url){
+  const dl = await getDl();
+  if (dl) {
+    try { await dl.save({ filename: name, data: blob }); status.textContent = "تم التنزيل."; return; }
+    catch(e) {
+      const code = e && e.code;
+      if (code === "declined" || code === "rate_limited") { status.textContent = MSG[code]; return; }
+      status.textContent = MSG[code] || "تعذّر التنزيل هنا، اضغط مطوّلاً على الصورة واحفظها.";
+      if (url) showViewer(url);
+      return;
+    }
+  }
+  if (!inFrame) { directDownload(blob, name); status.textContent = "تم التنزيل."; return; }
+  // inside a frame without the download permission: show the image to save by long-press
+  status.textContent = "التنزيل المباشر غير متاح هنا، اضغط مطوّلاً على الصورة واحفظها.";
+  if (url) showViewer(url);
+}
+
+$("dlAll").addEventListener("click", async () => {
+  if (!results.length) return;
+  if (results.length === 1) return saveBlob(results[0].blob, results[0].name, results[0].url);
+  const dl = await getDl();
+  if (!inFrame) {
+    for (let i = 0; i < results.length; i++) {
+      status.textContent = `جاري تنزيل الصورة ${i+1} من ${results.length}…`;
+      directDownload(results[i].blob, results[i].name);
+      await wait(450);
+    }
+    status.textContent = `تم تنزيل ${results.length} صور.`;
+    return;
+  }
+  if (!window.JSZip) { status.textContent = "تعذّر تجميع الصور، نزّلها واحدة واحدة."; return; }
+  status.textContent = "جاري تجميع الصور في ملف واحد…";
+  const zip = new JSZip(), used = new Set();
+  results.forEach((r, i) => { let n = r.name; if (used.has(n)) n = `${i+1} - ${n}`; used.add(n); zip.file(n, r.blob); });
+  if (!dl && inFrame) { status.textContent = "التنزيل المباشر غير متاح هنا، نزّل الصور بالضغط المطوّل على كل صورة."; showViewer(results[0].url); return; }
+  const z = await zip.generateAsync({ type: "blob" });
+  await saveBlob(z, `صور ${branchName()}.zip`);
+});
+
+$("clear").addEventListener("click", () => { files = []; $("files").value = ""; renderAll(); });
+
+function addFiles(list){
+  const imgs = [...list].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+  if (!imgs.length) return;
+  files = files.concat(imgs);
+  $("files").value = "";
+  renderAll();
+}
+$("files").addEventListener("change", e => addFiles(e.target.files));
+const drop = $("drop");
+["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+
+sel.addEventListener("change", () => { try { localStorage.setItem("radwan-frame-branch", sel.value); } catch(e){} files.length ? renderAll() : drawPreview(); });
+asp.addEventListener("change", () => { files.length ? renderAll() : drawPreview(); });
+
+drawPreview();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
